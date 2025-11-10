@@ -1,5 +1,5 @@
-"use client";
-import React, {useState} from 'react'
+'use client'
+import React, {useState, use} from 'react'
 import {useUser} from "@clerk/nextjs";
 import {StreamCall, StreamTheme} from "@stream-io/video-react-sdk";
 import MeetingSetup from "@/components/MeetingSetup";
@@ -7,7 +7,8 @@ import MeetingRoom from "@/components/MeetingRoom";
 import {useGetCallById} from "@/hooks/useGetCallById";
 import Loader from "@/components/Loader";
 
-const Meeting = ({params:{id}}:{params:{id:string}}) => {
+const Meeting = ({params}:{params:Promise<{id:string}>}) => {
+    const {id} = use(params);
     const {user , isLoaded} = useUser();
     const [isSetupComplete, setIsSetupComplete] = useState(false)
     const {call, isCallLoading} = useGetCallById(id);
@@ -19,14 +20,14 @@ const Meeting = ({params:{id}}:{params:{id:string}}) => {
             <StreamCall call={call}>
                 <StreamTheme>
                     {!isSetupComplete ?(
-                       <MeetingSetup setIsSetupComplete = {setIsSetupComplete}/>
+                        <MeetingSetup setIsSetupComplete = {setIsSetupComplete}/>
                     ):(
-                       <MeetingRoom/>
+                        <MeetingRoom/>
                     )}
                 </StreamTheme>
             </StreamCall>
-
         </main>
     )
 }
+
 export default Meeting;
